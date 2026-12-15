@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Imeeden Farm</title>
+<meta name="claude:search" content="Sample catalogue website for Imeeden Farm, a plant seedling nursery. Browse seedlings with no prices, search by name or category, pick items for an enquiry and send it by WhatsApp. Green and gold look with a seedling-and-sun logo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#2e7d32;--d:#1b5e20;--y:#e0a800;--bg:#f7f8f3;--card:#fff;--tx:#1c211a;--mu:#5f695c;--bd:#e0e5d9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11160f;--card:#1a2118;--tx:#eef2ea;--mu:#9aa795;--bd:#2c372a;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--d);color:#fff;padding:8px 14px;display:flex;align-items:center;gap:10px;z-index:5}
+header b{font-size:16px;flex:1;line-height:1.1}header small{display:block;font-weight:400;opacity:.85;font-size:11px}
+.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;cursor:pointer;background:var(--g);color:#fff}
+.btn.y{background:var(--y);color:#2a2000}.btn.o{background:transparent;color:var(--g);border:1px solid var(--g)}
+#lb{background:#fff;color:var(--d)}
+main{max-width:900px;margin:auto;padding:14px}
+.hero{background:linear-gradient(135deg,var(--g),var(--d));color:#fff;border-radius:16px;padding:20px}
+.hero h1{margin:0 0 6px;font-size:22px}.hero p{margin:0 0 12px;opacity:.92}
+input,textarea{width:100%;padding:11px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-top:8px}
+.chip{white-space:nowrap;padding:7px 12px;border-radius:20px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px;cursor:pointer}
+.chip.on{background:var(--y);color:#2a2000;border-color:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:8px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.p{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px}
+.ph{aspect-ratio:4/3;border-radius:8px;background:#e8efdf;color:var(--g);display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;padding:6px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .ph{background:#233020}}
+.p h3{margin:2px 0 0;font-size:14px}.mu{color:var(--mu);font-size:12px}
+.row{display:flex;align-items:center;gap:8px}.sp{flex:1}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-top:14px}
+.sec h2{margin:0 0 8px;font-size:17px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:9}.ov.on{display:block}
+.sheet{position:absolute;bottom:0;left:0;right:0;max-height:88%;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.note{background:#fff4d6;color:#5a4300;border-radius:10px;padding:10px;font-size:13px;margin-top:10px}
+label{font-size:13px;color:var(--mu);display:block;margin:8px 0 3px}
+footer{text-align:center;color:var(--mu);font-size:12px;padding:20px 14px}
+</style></head><body>
+<header>
+<svg width="42" height="42" viewBox="0 0 64 64" role="img" aria-label="Imeeden Farm logo"><circle cx="32" cy="32" r="31" fill="#fff"/><circle cx="32" cy="32" r="28" fill="#2e7d32"/><path d="M4 44 Q32 30 60 44 L60 46 A28 28 0 0 1 4 46Z" fill="#1b5e20"/><circle cx="32" cy="24" r="9" fill="#e0a800"/><g stroke="#e0a800" stroke-width="2.4" stroke-linecap="round"><path d="M32 9v4M19 14l3 3M45 14l-3 3M12 26h4M48 26h4"/></g><g fill="#fff"><path d="M32 54V36" stroke="#fff" stroke-width="2.6"/><ellipse cx="25" cy="37" rx="7" ry="3.6" transform="rotate(-35 25 37)"/><ellipse cx="39" cy="33" rx="7" ry="3.6" transform="rotate(35 39 33)"/></g></svg>
+<b>Imeeden Farm<small>Healthy plant seedlings</small></b>
+<button class="btn" id="lb" onclick="openList()">My list (<span id="cc">0</span>)</button></header>
+<main>
+<div class="hero"><h1>Healthy plant seedlings from Imeeden Farm.</h1><p>Browse our seedlings and send us an enquiry.</p><button class="btn y" onclick="document.getElementById('s').scrollIntoView({behavior:'smooth'})">View catalogue</button></div>
+<div style="margin-top:14px"><input id="s" placeholder="Search seedlings or categories" oninput="render()"></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="g"></div>
+<div class="sec"><h2>How it works</h2><ol style="margin:0;padding-left:18px;line-height:1.7"><li>Browse the catalogue</li><li>Add what you want to your list</li><li>Send the list to us on WhatsApp</li><li>We reply with availability and price</li></ol></div>
+<div class="sec"><h2>Contact us</h2><p style="margin:0 0 10px;line-height:1.6">Reach us on WhatsApp: 08069656403</p><a class="btn y" style="display:inline-block;text-decoration:none" href="https://wa.me/2348069656403" target="_blank" rel="noopener">Chat with us on WhatsApp</a></div>
+</main>
+<footer>Imeeden Farm · Plant seedlings</footer>
+<div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="sheet" id="sh"></div></div>
+<script>
+const WHATSAPP="2348069656403"; /* owner’s number, digits with country code, e.g. 234XXXXXXXXXX */
+const P=["Super habanero pepper seedling","Cobra 26 tomato seedling","Sour sop seedling","Uziza seedling","Cocoa seedling","Rambutan seedling","Super gene palm seedling","Bitter kola seedling","Bush mango seedling"].map((n,i)=>({id:i,c:"Seedlings",n:n,u:""}));
+const CATS=[...new Set(P.map(p=>p.c))];
+const E=(x,y,a,b,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${r} ${x} ${y})" fill="${c}"/>`;
+const T=(h,c='#3c7a2a')=>`<path d="M60 78V${78-h}" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;
+const BAG='<path d="M36 98 L41 76 H79 L84 98Z" fill="#4a3320"/><rect x="38" y="72" width="44" height="7" rx="3" fill="#2f2013"/>';
+const W=s=>`<svg viewBox="0 0 120 100" style="width:100%;height:100%" aria-hidden="true">${s}${BAG}</svg>`;
+const Hh=(x,y,s,r,c)=>`<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 7 C-11 -1 -7 -11 0 -5 C7 -11 11 -1 0 7Z" fill="${c}"/>`;
+const F=d=>`<path d="${d}" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+const G='#3f9a3a',G2='#2e6b2a';
+const ART=[
+ W(T(40)+E(50,52,8,4,-30,G)+E(70,48,8,4,30,G)+E(52,40,7,3.5,-40,G)+E(69,36,7,3.5,40,G)+E(60,32,6,3,90,G)+E(45,60,4,6,0,'#f08a00')+E(76,58,4,6,0,'#e8590c')),
+ W(T(44)+E(49,54,8,3.5,-25,G)+E(71,50,8,3.5,25,G)+E(51,41,7,3.2,-35,G)+E(69,37,7,3.2,35,G)+E(60,31,6,3,90,G)+'<circle cx="47" cy="63" r="6" fill="#d32f2f"/><circle cx="75" cy="60" r="6" fill="#e53935"/>'),
+ W(T(48)+E(43,54,13,5,-25,G2)+E(77,50,13,5,25,G2)+E(46,38,11,4.5,-35,G2)+E(74,34,11,4.5,35,G2)+E(60,26,9,4,90,G2)+'<ellipse cx="60" cy="66" rx="7" ry="9" fill="#8bc34a"/><circle cx="57" cy="63" r="1" fill="#33691e"/><circle cx="63" cy="67" r="1" fill="#33691e"/>'),
+ W('<path d="M60 78 Q52 62 60 50 Q68 38 58 26" stroke="#3c7a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+Hh(48,60,1.4,-30,G)+Hh(72,52,1.5,30,G)+Hh(46,42,1.3,-35,G)+Hh(70,34,1.3,35,G)+Hh(58,22,1.2,0,G)),
+ W(T(46)+E(42,52,14,4.5,-30,'#3b7d2e')+E(78,48,14,4.5,30,'#3b7d2e')+E(46,36,12,4,-40,'#3b7d2e')+E(74,32,12,4,40,'#3b7d2e')+E(60,24,9,3.5,90,'#3b7d2e')+'<ellipse cx="62" cy="64" rx="5.5" ry="9" fill="#f2b705" transform="rotate(12 62 64)"/><path d="M62 56 V72" stroke="#c98d00" stroke-width="1.2" transform="rotate(12 62 64)"/>'),
+ W(T(44)+E(46,54,9,4,-25,G2)+E(74,50,9,4,25,G2)+E(50,40,8,3.6,-35,G2)+E(70,36,8,3.6,35,G2)+E(60,28,7,3.2,90,G2)+'<circle cx="52" cy="64" r="6" fill="#d32f2f"/><circle cx="52" cy="64" r="7.8" fill="none" stroke="#c62828" stroke-width="3" stroke-dasharray="1 2.6"/><circle cx="69" cy="63" r="6" fill="#d32f2f"/><circle cx="69" cy="63" r="7.8" fill="none" stroke="#c62828" stroke-width="3" stroke-dasharray="1 2.6"/>'),
+ W(T(28,'#6d8f3a')+F('M60 50 Q40 44 26 58')+F('M60 50 Q42 34 32 36')+F('M60 50 Q60 28 60 16')+F('M60 50 Q78 34 88 36')+F('M60 50 Q80 44 94 58')),
+ W(T(46)+E(46,52,10,5,-20,G)+E(74,52,10,5,20,G)+E(48,40,9,4.5,-25,G)+E(72,40,9,4.5,25,G)+E(60,29,8,4,90,G)+'<circle cx="50" cy="66" r="4.5" fill="#8d5524"/><circle cx="70" cy="66" r="4.5" fill="#a0652f"/>'),
+ W(T(46)+E(43,52,14,3.6,-30,G2)+E(77,52,14,3.6,30,G2)+E(46,40,12,3.4,-40,G2)+E(74,40,12,3.4,40,G2)+E(60,28,10,3.2,90,G2)+'<ellipse cx="60" cy="64" rx="7" ry="9" fill="#f4c430" transform="rotate(-15 60 64)"/><ellipse cx="57" cy="62" rx="3" ry="5" fill="#9ccc65" opacity=".7" transform="rotate(-15 60 64)"/>')
+];
+let cat="All",list={};
+const $=id=>document.getElementById(id);
+function chips(){$("chips").innerHTML=CATS.length<2?"":["All",...CATS].map(c=>`<button class="chip ${c===cat?"on":""}" onclick="cat='${c}';chips();render()">${c}</button>`).join("")}
+function render(){
+ const q=$("s").value.toLowerCase();
+ const l=P.filter(p=>(cat==="All"||p.c===cat)&&(p.n+" "+p.c).toLowerCase().includes(q));
+ $("g").innerHTML=l.length?l.map(p=>`<div class="p"><div class="ph">${ART[p.id]}</div><span class="mu">${p.c}</span><h3>${p.n}</h3><div class="row"><span class="mu">${p.u}</span><span class="sp"></span><button class="btn" onclick="add(${p.id})">Add</button></div></div>`).join(""):`<p class="mu">No seedlings found.</p>`;
+}
+function cnt(){$("cc").textContent=Object.values(list).reduce((a,b)=>a+b,0)}
+function add(i){list[i]=(list[i]||0)+1;cnt()}
+function chg(i,d){list[i]=(list[i]||0)+d;if(list[i]<=0)delete list[i];cnt();openList()}
+function closeOv(){$("ov").classList.remove("on")}
+function show(h){$("sh").innerHTML=h;$("ov").classList.add("on")}
+function openList(){
+ const e=Object.entries(list);
+ if(!e.length){show(`<h2>My list</h2><p class="mu">Your list is empty.</p><button class="btn" onclick="closeOv()">Browse catalogue</button>`);return}
+ show(`<h2>My list</h2>`+e.map(([i,q])=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--bd)"><b class="sp" style="font-size:14px">${P[i].n}</b><button class="btn o" onclick="chg(${i},-1)">−</button>${q}<button class="btn o" onclick="chg(${i},1)">+</button></div>`).join("")+
+ `<label>Your name</label><input id="nm"><label>Note (optional)</label><textarea id="nt" rows="2"></textarea>
+ <div class="row" style="margin-top:12px"><button class="btn o" onclick="list={};cnt();openList()">Clear</button><span class="sp"></span><button class="btn y" onclick="send()">Send enquiry on WhatsApp</button></div>`)
+}
+function send(){
+ const m="Hello Imeeden Farm, I’d like to enquire about:\n"+Object.entries(list).map(([i,q])=>`- ${P[i].n} × ${q}`).join("\n")+($("nm").value?`\nName: ${$("nm").value}`:"")+($("nt").value?`\nNote: ${$("nt").value}`:"");
+ if(!WHATSAPP){show(`<h2>WhatsApp number not set</h2><p>The owner’s WhatsApp number hasn’t been added yet, so nothing was sent.</p><div class="note">Your message would read:<br><br>${m.replace(/\n/g,"<br>")}</div><p><button class="btn" onclick="closeOv()">Close</button></p>`);return}
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(m),"_blank");
+}
+chips();render();
+</script></body></html>
